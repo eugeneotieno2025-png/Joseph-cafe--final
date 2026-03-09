@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joseph Sweet Valley — Café & Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #FFC857; --brown: #8B5E3C; --brown-dark: #5C3D26;
+    --green: #6AA84F; --beige: #F3E9DC; --beige-dark: #E8D5C0;
+    --cream: #FDF8F2; --text: #2C1A0E; --text-light: #7A5C45;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 5%; background: rgba(253,248,242,0.94);
+    backdrop-filter: blur(16px); border-bottom: 1px solid var(--beige-dark);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(139,94,60,.13); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; color: var(--brown-dark); }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: .875rem; font-weight: 500; color: var(--text-light); transition: color .2s; }
+  .nav-links a:hover { color: var(--brown); }
+  .nav-cta { background: var(--brown) !important; color: #fff !important; padding: 9px 22px; border-radius: 50px; transition: background .2s !important; }
+  .nav-cta:hover { background: var(--brown-dark) !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg-img {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&q=80');
+    background-size: cover; background-position: center;
+    animation: zoomOut 8s ease forwards;
+  }
+  @keyframes zoomOut { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(44,26,14,.85) 0%, rgba(44,26,14,.5) 55%, rgba(44,26,14,.15) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 140px 6% 80px; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,200,87,.18); border: 1px solid rgba(255,200,87,.35);
+    padding: 6px 16px; border-radius: 50px; font-size: .78rem; font-weight: 600;
+    color: var(--gold); margin-bottom: 28px; animation: fadeUp .8s .1s both;
+    letter-spacing: .5px; text-transform: uppercase;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.8rem); line-height: 1.06;
+    font-weight: 900; color: #fff; margin-bottom: 22px; animation: fadeUp .8s .2s both;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p { font-size: 1.08rem; color: rgba(255,255,255,.78); line-height: 1.75; max-width: 460px; margin-bottom: 40px; animation: fadeUp .8s .35s both; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .8s .5s both; }
+  .btn-primary {
+    background: var(--gold); color: var(--brown-dark); padding: 14px 32px;
+    border-radius: 50px; text-decoration: none; font-weight: 700; font-size: .95rem;
+    transition: transform .2s, box-shadow .2s; box-shadow: 0 4px 20px rgba(255,200,87,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,200,87,.5); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,.6); color: #fff; padding: 12px 28px;
+    border-radius: 50px; text-decoration: none; font-weight: 500; font-size: .95rem; transition: all .2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+  /* Floating image cards */
+  .hero-cards {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 16px; z-index: 2; animation: fadeUp .9s .4s both;
+  }
+  .hero-card {
+    width: 210px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 16px 50px rgba(0,0,0,.38); border: 3px solid rgba(255,255,255,.18); transition: transform .3s;
+  }
+  .hero-card:hover { transform: scale(1.03) translateY(-4px); }
+  .hero-card img { width: 100%; height: 135px; object-fit: cover; display: block; }
+  .hero-card-label { background: rgba(44,26,14,.88); backdrop-filter: blur(8px); padding: 10px 14px; color: #fff; font-size: .78rem; font-weight: 500; }
+  .hero-card-label strong { display: block; color: var(--gold); font-size: .85rem; }
+  .hero-card-badge { display: inline-block; background: var(--gold); color: var(--brown-dark); font-size: .65rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-top: 4px; letter-spacing: .5px; }
+
+  /* STATS */
+  .stats-bar { background: var(--brown-dark); padding: 28px 5%; display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+  .stat .lbl { font-size: .75rem; color: rgba(255,255,255,.55); margin-top: 3px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* SECTION HELPERS */
+  .section-tag { display: inline-block; background: rgba(255,200,87,.15); color: var(--brown); font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 900; color: var(--brown-dark); line-height: 1.15; }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-sub { color: var(--text-light); font-size: 1rem; line-height: 1.7; max-width: 500px; }
+
+  /* ABOUT */
+  .about { padding: 100px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .about-gallery { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 230px 180px; gap: 12px; }
+  .about-img { border-radius: 18px; overflow: hidden; box-shadow: 0 12px 40px rgba(44,26,14,.12); transition: transform .3s; }
+  .about-img:hover { transform: scale(1.02); }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-img.tall { grid-row: span 2; }
+  .about-text { display: flex; flex-direction: column; gap: 22px; }
+  .about-text p { color: var(--text-light); line-height: 1.85; font-size: .98rem; }
+  .feature-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 6px; background: var(--beige); border: 1px solid var(--beige-dark); padding: 7px 15px; border-radius: 50px; font-size: .82rem; color: var(--brown-dark); font-weight: 500; }
+
+  /* MENU */
+  .menu-section { background: var(--brown-dark); padding: 100px 5%; position: relative; overflow: hidden; }
+  .menu-section::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1.5' fill='%23ffffff' fill-opacity='0.025'/%3E%3C/svg%3E"); }
+  .menu-header { text-align: center; margin-bottom: 56px; position: relative; z-index: 1; }
+  .menu-header .section-tag { background: rgba(255,200,87,.15); }
+  .menu-header .section-title { color: var(--beige); }
+  .menu-header .section-title em { color: var(--gold); }
+  .menu-header .section-sub { color: rgba(243,233,220,.55); margin: 12px auto 0; }
+  .menu-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 44px; position: relative; z-index: 1; }
+  .tab-btn { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.6); padding: 9px 22px; border-radius: 50px; font-size: .85rem; font-weight: 500; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; }
+  .tab-btn.active, .tab-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--brown-dark); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; position: relative; z-index: 1; }
+  .menu-item { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; overflow: hidden; transition: transform .3s, background .3s; cursor: pointer; }
+  .menu-item:hover { transform: translateY(-5px); background: rgba(255,255,255,.1); }
+  .menu-item .item-img { width: 100%; height: 185px; object-fit: cover; display: block; }
+  .menu-item .item-body { padding: 18px 20px; }
+  .menu-item h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--beige); margin-bottom: 6px; }
+  .menu-item p { font-size: .82rem; color: rgba(243,233,220,.5); line-height: 1.6; margin-bottom: 14px; }
+  .menu-item .price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+  .badge-love { display: inline-block; background: rgba(255,200,87,.2); color: var(--gold); font-size: .65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+
+  /* REVIEWS */
+  .reviews { padding: 100px 5%; }
+  .reviews-header { text-align: center; margin-bottom: 56px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .review-card { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 4px 30px rgba(44,26,14,.06); border: 1px solid var(--beige-dark); transition: transform .3s, box-shadow .3s; }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 14px 44px rgba(44,26,14,.1); }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .review-text { font-size: .94rem; color: var(--text-light); line-height: 1.78; font-style: italic; margin-bottom: 20px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--brown)); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .reviewer-info strong { display: block; font-size: .88rem; color: var(--text); }
+  .reviewer-info span { font-size: .78rem; color: var(--text-light); }
+
+  /* GALLERY */
+  .gallery { padding: 80px 5%; background: var(--beige); }
+  .gallery-header { text-align: center; margin-bottom: 44px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 270px 270px; gap: 14px; }
+  .g-cell { border-radius: 18px; overflow: hidden; position: relative; cursor: pointer; }
+  .g-cell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .g-cell:hover img { transform: scale(1.07); }
+  .g-cell.wide { grid-column: span 2; }
+  .g-overlay { position: absolute; inset: 0; background: rgba(92,61,38,.52); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s; color: #fff; font-size: .9rem; font-weight: 600; letter-spacing: 1px; }
+  .g-cell:hover .g-overlay { opacity: 1; }
+
+  /* CONTACT */
+  .contact { padding: 100px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 30px; }
+  .contact-info > p { color: var(--text-light); line-height: 1.8; }
+  .info-item { display: flex; align-items: flex-start; gap: 16px; }
+  .info-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--beige); border: 1px solid var(--beige-dark); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .info-text strong { display: block; font-size: .88rem; color: var(--brown-dark); margin-bottom: 3px; }
+  .info-text span { font-size: .88rem; color: var(--text-light); line-height: 1.6; }
+  .contact-right { display: flex; flex-direction: column; gap: 20px; }
+  .map-img { border-radius: 22px; overflow: hidden; box-shadow: 0 12px 50px rgba(44,26,14,.12); height: 280px; }
+  .map-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .call-card { background: var(--brown-dark); border-radius: 22px; padding: 30px; color: #fff; }
+  .call-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--gold); margin-bottom: 8px; }
+  .call-card p { color: rgba(255,255,255,.6); font-size: .88rem; margin-bottom: 20px; }
+  .call-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--brown-dark); padding: 13px 26px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: .9rem; transition: transform .2s, box-shadow .2s; }
+  .call-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,200,87,.4); }
+
+  /* FOOTER */
+  footer { background: var(--text); color: rgba(255,255,255,.45); text-align: center; padding: 44px 5%; font-size: .85rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); margin-bottom: 12px; }
+  footer p { max-width: 420px; margin: 0 auto 16px; line-height: 1.65; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+  .footer-links a { color: rgba(255,255,255,.35); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .copy { color: rgba(255,255,255,.2); font-size: .78rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .hero-cards { display: none; }
+    .about, .contact { grid-template-columns: 1fr; gap: 44px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .g-cell, .g-cell.wide { grid-column: span 1; height: 220px; }
+    .stats-bar { gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .about-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 150px 150px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .g-cell { height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Joseph <span>Sweet Valley</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+254722869190" class="nav-cta">📞 Call Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span>Now Open · Pipeline, Nairobi</div>
+    <h1>Where Every Sip<br>Feels Like <em>Home</em></h1>
+    <p>A cozy neighborhood café serving fresh Kenyan flavors, specialty coffee, and warm hospitality. Come as you are — leave with a smile.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Our Menu</a>
+      <a href="#contact" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-cards">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Coffee latte">
+      <div class="hero-card-label">
+        <strong>Signature Latte</strong>
+        Freshly brewed daily
+        <div><span class="hero-card-badge">⭐ Fan Fave</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80" alt="Fresh pastries">
+      <div class="hero-card-label">
+        <strong>Fresh Pastries</strong>
+        Baked every morning
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="num">500+</div><div class="lbl">Happy Customers</div></div>
+  <div class="stat"><div class="num">4.1★</div><div class="lbl">Google Rating</div></div>
+  <div class="stat"><div class="num">20+</div><div class="lbl">Menu Items</div></div>
+  <div class="stat"><div class="num">8am</div><div class="lbl">Opens Daily</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-gallery">
+    <div class="about-img tall">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&q=80" alt="Café interior warm lighting">
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee being prepared">
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Delicious food dish">
+    </div>
+  </div>
+  <div class="about-text">
+    <div>
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">More Than a Café —<br>It's <em>Your Place</em></h2>
+    </div>
+    <p>At Joseph Sweet Valley, we believe a great meal is more than just food — it's a feeling. Located in the heart of Pipeline on Outer Ring Road at Shukran House, we serve freshly prepared local favorites, specialty coffee that warms the soul, and create a space where every guest feels right at home.</p>
+    <p>From early risers grabbing their morning brew to friends enjoying a relaxed afternoon, our café is the heartbeat of the neighborhood. Every dish is made with love, every cup with care.</p>
+    <div class="feature-pills">
+      <div class="pill">🌿 Fresh Ingredients</div>
+      <div class="pill">☕ Specialty Coffee</div>
+      <div class="pill">🏡 Cozy Atmosphere</div>
+      <div class="pill">👨‍👩‍👧 Family Friendly</div>
+      <div class="pill">🇰🇪 Local Flavors</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div class="section-tag">What We Serve</div>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+    <p class="section-sub">Crafted with fresh local ingredients and a whole lot of love. Something for everyone.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="filterMenu('all',this)">All Items</button>
+    <button class="tab-btn" onclick="filterMenu('drinks',this)">☕ Drinks</button>
+    <button class="tab-btn" onclick="filterMenu('food',this)">🍽 Meals</button>
+    <button class="tab-btn" onclick="filterMenu('snacks',this)">🥐 Snacks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-item" data-cat="drinks">
+      <img class="item-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Latte">
+      <div class="item-body">
+        <h3>Signature Café Latte <span class="badge-love">Most Loved</span></h3>
+        <p>Rich espresso with silky steamed milk and a touch of vanilla. Our bestseller.</p>
+        <div class="price">KES 180</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="drinks">
+      <img class="item-img" src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80" alt="Chai tea">
+      <div class="item-body">
+        <h3>Kenyan Chai</h3>
+        <p>Traditional spiced tea brewed strong with fresh ginger and cardamom.</p>
+        <div class="price">KES 80</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="drinks">
+      <img class="item-img" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80" alt="Fresh juice">
+      <div class="item-body">
+        <h3>Fresh Fruit Juice</h3>
+        <p>Seasonal tropical fruits blended fresh daily. No added sugar.</p>
+        <div class="price">KES 150</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="food">
+      <img class="item-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="African food dish">
+      <div class="item-body">
+        <h3>Ugali & Sukuma <span class="badge-love">Local Fave</span></h3>
+        <p>Classic Kenyan comfort food. Perfectly cooked maize meal with braised collard greens.</p>
+        <div class="price">KES 200</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="food">
+      <img class="item-img" src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600&q=80" alt="Breakfast plate">
+      <div class="item-body">
+        <h3>Full Breakfast Plate</h3>
+        <p>Eggs your way, sausages, toast, and fresh tomatoes. The perfect morning starter.</p>
+        <div class="price">KES 280</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="food">
+      <img class="item-img" src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80" alt="Wrap">
+      <div class="item-body">
+        <h3>Chicken Wrap</h3>
+        <p>Grilled chicken, fresh salad, and our house sauce in a warm flour tortilla.</p>
+        <div class="price">KES 320</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="snacks">
+      <img class="item-img" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Croissant">
+      <div class="item-body">
+        <h3>Butter Croissant <span class="badge-love">Fresh Daily</span></h3>
+        <p>Flaky, golden, and buttery. Baked fresh every morning. Best with a latte.</p>
+        <div class="price">KES 120</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="snacks">
+      <img class="item-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Cake slice">
+      <div class="item-body">
+        <h3>Cake of the Day</h3>
+        <p>Ask your server for today's special. Always moist, always delicious.</p>
+        <div class="price">KES 150</div>
+      </div>
+    </div>
+    <div class="menu-item" data-cat="snacks">
+      <img class="item-img" src="https://images.unsplash.com/photo-1606914501449-5a96b6ce24ca?w=600&q=80" alt="Doughnuts">
+      <div class="item-body">
+        <h3>Mandazi</h3>
+        <p>Light, fluffy Kenyan doughnuts lightly sweetened. Perfect tea-time snack.</p>
+        <div class="price">KES 50</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews reveal" id="reviews">
+  <div class="reviews-header">
+    <div class="section-tag">Customer Love</div>
+    <h2 class="section-title">What People Are <em>Saying</em></h2>
+    <p class="section-sub" style="margin:12px auto 0">Real words from our regulars, straight from Google.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Good management and awesome food. One of the best spots in Pipeline — the staff are warm and the food is always fresh and satisfying!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div class="reviewer-info"><strong>Amara K.</strong><span>Google Review · Pipeline</span></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Perfect for relaxing. The atmosphere is so warm and cozy, and the chai is absolutely perfect. My go-to morning spot on Outer Ring Road."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">J</div>
+        <div class="reviewer-info"><strong>James O.</strong><span>Google Review · Pipeline</span></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Great local flavors and very welcoming staff. Portions are generous and prices are very fair. Highly recommend to anyone in the Pipeline area!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">F</div>
+        <div class="reviewer-info"><strong>Fatuma M.</strong><span>Google Review · Nairobi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery reveal" id="gallery">
+  <div class="gallery-header">
+    <div class="section-tag">Our Vibe</div>
+    <h2 class="section-title">A Peek <em>Inside</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-cell wide">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=900&q=80" alt="Cozy café interior">
+      <div class="g-overlay">Our Cozy Space</div>
+    </div>
+    <div class="g-cell">
+      <img src="https://images.unsplash.com/photo-1572286258217-40f707c5b5c4?w=600&q=80" alt="Barista making coffee">
+      <div class="g-overlay">Our Baristas</div>
+    </div>
+    <div class="g-cell">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Beautiful coffee">
+      <div class="g-overlay">Morning Brews</div>
+    </div>
+    <div class="g-cell">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Fresh food">
+      <div class="g-overlay">Fresh Dishes</div>
+    </div>
+    <div class="g-cell wide">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80" alt="Café table setting">
+      <div class="g-overlay">Come Sit With Us</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="contact-info">
+    <div>
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">Come Visit <em>Us</em></h2>
+      <p>We'd love to see you! Drop in anytime — our doors are always open and there's always a warm cup waiting for you.</p>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-text">
+        <strong>Location</strong>
+        <span>Pipeline, Shukran House<br>Outer Ring Rd, Nairobi, Kenya</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div class="info-text">
+        <strong>Phone</strong>
+        <span>+254 722 869 190</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div class="info-text">
+        <strong>Opening Hours</strong>
+        <span>Mon – Fri: 8:00 AM – 5:00 PM<br>Saturday: 8:00 AM – 12:00 PM<br>Sunday: Closed</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="map-img">
+      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80" alt="Nairobi city aerial view">
+    </div>
+    <div class="call-card">
+      <h3>Ready to Visit?</h3>
+      <p>Give us a call or just walk in — we're at Shukran House, Pipeline on Outer Ring Road.</p>
+      <a href="tel:+254722869190" class="call-btn">📞 +254 722 869 190</a>
+    </div>
+    <a href="https://maps.google.com?q=Joseph+Sweet+Valley+Cafe+Pipeline+Shukran+House+Outer+Ring+Road+Nairobi" target="_blank" class="btn-primary" style="text-align:center;display:block;margin-top:4px;">📍 Open in Google Maps</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Joseph Sweet Valley</div>
+  <p>Your cozy neighborhood café in Pipeline, Nairobi — fresh flavors, warm hearts, and a space where everyone is welcome.</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="copy">© 2025 Joseph Sweet Valley Café · Shukran House, Pipeline, Outer Ring Rd, Nairobi · +254 722 869 190</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      const show = cat === 'all' || item.dataset.cat === cat;
+      item.style.display = show ? '' : 'none';
+      if (show) { item.style.animation = 'none'; item.offsetHeight; item.style.animation = 'fadeUp .4s ease both'; }
+    });
+  }
+</script>
+</body>
+</html>
